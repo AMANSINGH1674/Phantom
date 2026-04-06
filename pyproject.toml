@@ -1,0 +1,57 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "phantom"
+version = "0.1.0"
+description = "Federated RAG with Differential Privacy — privacy-preserving retrieval across isolated data silos"
+readme = "README.md"
+requires-python = ">=3.11"
+license = {text = "MIT"}
+authors = [
+    {name = "Aman Singh", email = "aman@phantom.dev"},
+]
+
+dependencies = [
+    "numpy>=1.24",
+    "structlog>=23.1",
+    "typer>=0.9",
+    "pydantic>=2.0",
+    "sqlalchemy>=2.0",
+    "aiosqlite>=0.19",
+    "fastapi>=0.104",
+    "uvicorn>=0.24",
+]
+
+[project.optional-dependencies]
+ml = [
+    "sentence-transformers>=2.2",
+    "torch>=2.1",
+]
+dev = [
+    "pytest>=7.4",
+    "pytest-asyncio>=0.21",
+    "ruff>=0.1",
+    "pyright>=1.1",
+]
+
+[project.scripts]
+phantom = "phantom.cli:main"
+
+[tool.setuptools.packages.find]
+include = ["phantom*"]
+
+[tool.ruff]
+target-version = "py311"
+line-length = 120
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+asyncio_mode = "auto"
+
+[tool.pyright]
+pythonVersion = "3.11"
+typeCheckingMode = "basic"
